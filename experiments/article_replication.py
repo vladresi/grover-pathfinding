@@ -127,7 +127,7 @@ def main():
     ax.set_xticks(range(5), labels)
     ax.set(ylabel="Nodes expanded, relative to A* (Euclidean)", title="30 x 30 maps, 15% obstacles, corner to corner")
     ax.margins(y=0.12)
-    ax.legend(frameon=False)
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.6, 1))
     fig.savefig(OUT / "article_replication.png", dpi=160)
     print(text.encode("ascii", "replace").decode())
 

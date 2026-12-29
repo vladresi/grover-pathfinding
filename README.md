@@ -38,6 +38,7 @@ Full tables: [results/article_replication.md](results/article_replication.md).
 
 - **How the markers are chosen.** The article leaves this to an unspecified "macro planner". I tried the goal alone, one marker per block, and the full shortest path. The author's code may do something the text does not describe.
 - **Path lengths.** Fig. 2 goes from (0, 0) to (29, 29), where no path can be shorter than 29√2 ≈ 41.01. Table 1 gives a mean of 40.82 for Dijkstra. Other start and goal cells may have been used for the table.
+- **Baselines differ too.** A* with the Manhattan distance needs 0.16 of the nodes of Euclidean A* here, against 0.89 in the article. The two setups are therefore not identical.
 - **Fig. 3** shows roughly 950 visited nodes for 14 iterations, on a map with 900 cells.
 
 The article offers its data on request, and I have not contacted the author. This is a failed reproduction from the text, not proof that the reported numbers are wrong.
