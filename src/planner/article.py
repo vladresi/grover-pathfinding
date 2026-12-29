@@ -70,7 +70,7 @@ def path_map(grid, path):
     return p / p.max()
 
 
-def article_search(grid, start, goal, p, gamma=1.0, relax=False):
+def article_search(grid, start, goal, p, gamma=1.0, relax=False, trace=None):
     """Algorithm 3. relax=True lets a better route replace an earlier one."""
     penalty = (gamma * (1 - p)).ravel().tolist()
     inf = math.inf
@@ -84,6 +84,8 @@ def article_search(grid, start, goal, p, gamma=1.0, relax=False):
         if c > cost[u] + EPS:
             continue
         expanded += 1
+        if trace is not None:
+            trace.append(u)
         if u == goal:
             path = _path(parent, start, goal)
             return path, path_cost(grid, path), expanded

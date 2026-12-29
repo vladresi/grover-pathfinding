@@ -43,6 +43,21 @@ Full tables: [results/article_replication.md](results/article_replication.md).
 
 The article offers its data on request, and I have not contacted the author. This is a failed reproduction from the text, not proof that the reported numbers are wrong.
 
+## Robot simulation
+
+![A* and Grover-guided search on the same map](results/media/comparison.gif)
+
+Blue cells were searched, orange marks the chosen path. The search animation runs at a fixed display speed, not at the real computing time.
+
+- The robot is a parametric MitCad model ([cad/robot.json](cad/robot.json)), 160 mm wide. Webots reads its dimensions from the same file. It is a digital prototype: screws, wiring and real motor models are missing.
+- It drove the first five maps of the experiment with both planners, plus two runs where an unmapped box appears on the path. All 12 runs reached the goal without a collision. With the lidar ignored, the robot does hit the box and the contacts are counted.
+- Both planners found paths of equal length on these maps. A* searched 271 cells on average, the Grover-guided search 749.
+- Position and heading come from ideal simulated sensors. Masses and friction are estimates.
+
+Results: [results/webots_runs.csv](results/webots_runs.csv). Romanian report: [docs/Documentatie-Grover-robot.docx](docs/Documentatie-Grover-robot.docx).
+
+![The robot, closed and open](cad/export/views.png)
+
 ## Second experiment: guidance inside the A* heuristic
 
 I also tested a different formula, taken from a secondary description of the article: `h = octile distance − log p`. The article does not contain it. 270 maps up to 128 × 128, 100 queries each. On 128 × 128 maps with 25% obstacles:
@@ -72,7 +87,11 @@ uv run pytest
 uv run python experiments/article_replication.py
 ```
 
-That takes well under a minute. The second experiment, `experiments/benchmark.py` followed by `experiments/plots.py`, takes about 5 minutes, or a few seconds with `--quick`.
+That takes well under a minute. With [Webots](https://cyberbotics.com) R2025a installed, `uv run python webots/run.py` repeats the simulations. Start them this way, not from the Webots window, so that the controllers find their Python packages.
+
+After changing the robot, run `python cad/write_script.py`, then rebuild and export it with `mitcad-cli`.
+
+The second experiment, `experiments/benchmark.py` followed by `experiments/plots.py`, takes about 5 minutes, or a few seconds with `--quick`.
 
 ## Pe scurt, în română
 

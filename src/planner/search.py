@@ -13,11 +13,12 @@ def _path(parent, start, goal):
     return path[::-1]
 
 
-def best_first(grid, start, goal, h, tie=None):
+def best_first(grid, start, goal, h, tie=None, trace=None):
     """A* with re-opening. Returns (path, cost, number of expansions).
 
     h    list with one value per cell (all zeros gives Dijkstra)
     tie  list, smaller first among equal f; default prefers the larger g
+    trace  optional list that receives the cells in expansion order
     """
     inf = math.inf
     g = [inf] * grid.size
@@ -34,6 +35,8 @@ def best_first(grid, start, goal, h, tie=None):
             continue
         closed[u] = True
         expanded += 1
+        if trace is not None:
+            trace.append(u)
         if u == goal:
             return _path(parent, start, goal), gu, expanded
         for v, step in neighbours[u]:

@@ -1,0 +1,67 @@
+#VRML_SIM R2025a utf8
+WorldInfo { title "Grover-guided search and A*" basicTimeStep 16
+  contactProperties [ ContactProperties { material1 "caster" coulombFriction [ 0.01 ] } ContactProperties { material1 "wheel" coulombFriction [ 1.2 ] } ] }
+Viewpoint { orientation -0.398335 0.398335 0.826232 1.760528 position 0 -6.4 7.6 }
+Background { skyColor [ 0.9 0.92 0.95 ] luminosity 0.8 }
+DirectionalLight { direction 0.3 0.4 -1 intensity 1.6 castShadows TRUE }
+Solid { translation 0 0 -0.05 name "ground" children [ DEF G Shape { appearance PBRAppearance { baseColor 0.7 0.72 0.75 roughness 0.6 metalness 0 } geometry Box { size 8.5 8.5 0.1 } } ] boundingObject USE G }
+Robot { translation 0 0 0.002 name "floor" supervisor TRUE controller "floor" controllerArgs [ "4" "astar" "0" ]
+  children [ Display { name "display" width 900 height 900
+    children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { } roughness 1 metalness 0 } geometry Plane { size 7.5 7.5 } castShadows FALSE } ] } ] }
+Solid { translation -0.125 -2.125 0.1 name "box 6 13" children [ DEF B6_13 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 0.75 0.25 0.2 } } ] boundingObject USE B6_13 }
+Solid { translation -0.125 -1.875 0.1 name "box 7 13" children [ DEF B7_13 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 0.75 0.25 0.2 } } ] boundingObject USE B7_13 }
+Solid { translation -0.125 -1.625 0.1 name "box 8 13" children [ DEF B8_13 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 0.75 0.25 0.2 } } ] boundingObject USE B8_13 }
+Solid { translation -0.75 -1.375 0.1 name "box 9 8" children [ DEF B9_8 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 2.0 0.25 0.2 } } ] boundingObject USE B9_8 }
+Solid { translation -1.0 -1.125 0.1 name "box 10 8" children [ DEF B10_8 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 1.5 0.25 0.2 } } ] boundingObject USE B10_8 }
+Solid { translation 2.5 -1.125 0.1 name "box 10 23" children [ DEF B10_23 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 1.0 0.25 0.2 } } ] boundingObject USE B10_23 }
+Solid { translation 2.5 -0.875 0.1 name "box 11 23" children [ DEF B11_23 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 1.0 0.25 0.2 } } ] boundingObject USE B11_23 }
+Solid { translation 0.5 -0.625 0.1 name "box 12 15" children [ DEF B12_15 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 1.0 0.25 0.2 } } ] boundingObject USE B12_15 }
+Solid { translation 2.5 -0.625 0.1 name "box 12 23" children [ DEF B12_23 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 1.0 0.25 0.2 } } ] boundingObject USE B12_23 }
+Solid { translation 0.5 -0.375 0.1 name "box 13 15" children [ DEF B13_15 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 1.0 0.25 0.2 } } ] boundingObject USE B13_15 }
+Solid { translation 2.5 -0.375 0.1 name "box 13 23" children [ DEF B13_23 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 1.0 0.25 0.2 } } ] boundingObject USE B13_23 }
+Solid { translation 0.5 -0.125 0.1 name "box 14 15" children [ DEF B14_15 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 1.0 0.25 0.2 } } ] boundingObject USE B14_15 }
+Solid { translation 2.5 -0.125 0.1 name "box 14 23" children [ DEF B14_23 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 1.0 0.25 0.2 } } ] boundingObject USE B14_23 }
+Solid { translation 0.5 0.125 0.1 name "box 15 15" children [ DEF B15_15 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 1.0 0.25 0.2 } } ] boundingObject USE B15_15 }
+Solid { translation 0.5 0.375 0.1 name "box 16 15" children [ DEF B16_15 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 1.0 0.25 0.2 } } ] boundingObject USE B16_15 }
+Solid { translation 1.0 0.875 0.1 name "box 18 18" children [ DEF B18_18 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 0.5 0.25 0.2 } } ] boundingObject USE B18_18 }
+Solid { translation 1.0 1.125 0.1 name "box 19 18" children [ DEF B19_18 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 0.5 0.25 0.2 } } ] boundingObject USE B19_18 }
+Solid { translation 2.75 1.125 0.1 name "box 19 25" children [ DEF B19_25 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 0.5 0.25 0.2 } } ] boundingObject USE B19_25 }
+Solid { translation 1.875 1.375 0.1 name "box 20 18" children [ DEF B20_18 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 2.25 0.25 0.2 } } ] boundingObject USE B20_18 }
+Solid { translation 2.125 1.625 0.1 name "box 21 20" children [ DEF B21_20 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 1.75 0.25 0.2 } } ] boundingObject USE B21_20 }
+Solid { translation -0.5 1.875 0.1 name "box 22 10" children [ DEF B22_10 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 1.5 0.25 0.2 } } ] boundingObject USE B22_10 }
+Solid { translation 2.125 1.875 0.1 name "box 22 20" children [ DEF B22_20 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 1.75 0.25 0.2 } } ] boundingObject USE B22_20 }
+Solid { translation -0.5 2.125 0.1 name "box 23 10" children [ DEF B23_10 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 1.5 0.25 0.2 } } ] boundingObject USE B23_10 }
+Solid { translation 2.375 2.125 0.1 name "box 23 22" children [ DEF B23_22 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 1.25 0.25 0.2 } } ] boundingObject USE B23_22 }
+Solid { translation -0.5 2.375 0.1 name "box 24 10" children [ DEF B24_10 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 1.5 0.25 0.2 } } ] boundingObject USE B24_10 }
+Solid { translation 2.375 2.375 0.1 name "box 24 22" children [ DEF B24_22 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 1.25 0.25 0.2 } } ] boundingObject USE B24_22 }
+Solid { translation -0.25 2.625 0.1 name "box 25 13" children [ DEF B25_13 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 0.5 0.25 0.2 } } ] boundingObject USE B25_13 }
+Solid { translation 2.375 2.625 0.1 name "box 25 22" children [ DEF B25_22 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 1.25 0.25 0.2 } } ] boundingObject USE B25_22 }
+Solid { translation -0.25 2.875 0.1 name "box 26 13" children [ DEF B26_13 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 0.5 0.25 0.2 } } ] boundingObject USE B26_13 }
+Solid { translation 2.375 2.875 0.1 name "box 26 22" children [ DEF B26_22 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 1.25 0.25 0.2 } } ] boundingObject USE B26_22 }
+Solid { translation -0.25 3.125 0.1 name "box 27 13" children [ DEF B27_13 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 0.5 0.25 0.2 } } ] boundingObject USE B27_13 }
+Solid { translation 2.375 3.125 0.1 name "box 27 22" children [ DEF B27_22 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 1.25 0.25 0.2 } } ] boundingObject USE B27_22 }
+Solid { translation -0.25 3.375 0.1 name "box 28 13" children [ DEF B28_13 Shape { appearance PBRAppearance { baseColor 0.55 0.42 0.42 roughness 0.6 metalness 0 } geometry Box { size 0.5 0.25 0.2 } } ] boundingObject USE B28_13 }
+Solid { translation 3.775 0 0.05 name "wall 0" children [ DEF W0 Shape { appearance PBRAppearance { baseColor 0.35 0.37 0.4 roughness 0.6 metalness 0 } geometry Box { size 0.05 7.6 0.1 } } ] boundingObject USE W0 }
+Solid { translation -3.775 0 0.05 name "wall 1" children [ DEF W1 Shape { appearance PBRAppearance { baseColor 0.35 0.37 0.4 roughness 0.6 metalness 0 } geometry Box { size 0.05 7.6 0.1 } } ] boundingObject USE W1 }
+Solid { translation 0 3.775 0.05 name "wall 2" children [ DEF W2 Shape { appearance PBRAppearance { baseColor 0.35 0.37 0.4 roughness 0.6 metalness 0 } geometry Box { size 7.5 0.05 0.1 } } ] boundingObject USE W2 }
+Solid { translation 0 -3.775 0.05 name "wall 3" children [ DEF W3 Shape { appearance PBRAppearance { baseColor 0.35 0.37 0.4 roughness 0.6 metalness 0 } geometry Box { size 7.5 0.05 0.1 } } ] boundingObject USE W3 }
+DEF CAR Robot { translation -3.625 -3.625 0.0325 rotation 0 0 1 0.785398 name "car" supervisor TRUE controller "drive" controllerArgs [ "4" "astar" "0" ] contactMaterial "caster"
+  children [
+    Transform { translation 0 0 0 scale 0.001 0.001 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.12 0.35 0.75 roughness 0.6 metalness 0 } geometry Mesh { url [ "../../cad/export/base_plate.stl" ] } } ] } Transform { translation 0 0 0 scale 0.001 0.001 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.8 0.82 0.85 roughness 0.6 metalness 0 } geometry Mesh { url [ "../../cad/export/electronics_bay.stl" ] } } ] } Transform { translation 0 0 0 scale 0.001 0.001 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.12 0.35 0.75 roughness 0.6 metalness 0 } geometry Mesh { url [ "../../cad/export/top_deck.stl" ] } } ] } Transform { translation 0 0 0 scale 0.001 0.001 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.11 0.13 roughness 0.6 metalness 0 } geometry Mesh { url [ "../../cad/export/lidar.stl" ] } } ] } Pose { translation 0.062 0 -0.0235 children [ Shape { appearance PBRAppearance { baseColor 0.8 0.82 0.85 roughness 0.6 metalness 0 } geometry Sphere { radius 0.009 subdivision 2 } } ] } Pose { translation -0.062 0 -0.0235 children [ Shape { appearance PBRAppearance { baseColor 0.8 0.82 0.85 roughness 0.6 metalness 0 } geometry Sphere { radius 0.009 subdivision 2 } } ] }
+    GPS { } InertialUnit { }
+    Lidar { translation 0 0 0.0625 horizontalResolution 360 fieldOfView 6.2831853 verticalFieldOfView 0.02 numberOfLayers 1 near 0.05 minRange 0.1 maxRange 2 }
+    HingeJoint { jointParameters HingeJointParameters { axis 0 1 0 anchor 0 0.062 0 }
+  device [ RotationalMotor { name "left motor" maxVelocity 20 maxTorque 0.5 } ]
+  endPoint Solid { translation 0 0.062 0 name "left wheel" contactMaterial "wheel"
+    children [ Pose { rotation 0 0 1 0 children [ Transform { translation 0 -0.062 0 scale 0.001 0.001 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.11 0.13 roughness 0.6 metalness 0 } geometry Mesh { url [ "../../cad/export/wheel.stl" ] } } ] } ] } ]
+    boundingObject Pose { rotation 1 0 0 1.5707963 children [ Cylinder { radius 0.0325 height 0.014 } ] }
+    physics Physics { density -1 mass 0.06 } } }
+    HingeJoint { jointParameters HingeJointParameters { axis 0 1 0 anchor 0 -0.062 0 }
+  device [ RotationalMotor { name "right motor" maxVelocity 20 maxTorque 0.5 } ]
+  endPoint Solid { translation 0 -0.062 0 name "right wheel" contactMaterial "wheel"
+    children [ Pose { rotation 0 0 1 3.14159265 children [ Transform { translation 0 -0.062 0 scale 0.001 0.001 0.001 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.11 0.13 roughness 0.6 metalness 0 } geometry Mesh { url [ "../../cad/export/wheel.stl" ] } } ] } ] } ]
+    boundingObject Pose { rotation 1 0 0 1.5707963 children [ Cylinder { radius 0.0325 height 0.014 } ] }
+    physics Physics { density -1 mass 0.06 } } }
+  ]
+  boundingObject Group { children [ Pose { translation 0 0 0.0165 children [ Cylinder { radius 0.08 height 0.0580 } ] } Pose { translation 0.062 0 -0.0235 children [ Sphere { radius 0.009 subdivision 2 } ] } Pose { translation -0.062 0 -0.0235 children [ Sphere { radius 0.009 subdivision 2 } ] } ] }
+  physics Physics { density -1 mass 0.9 centerOfMass [ 0 0 0 ] } }

@@ -3,3 +3,7 @@ __pycache__/
 .pytest_cache/
 *.pyc
 results/quick/
+results/media/map0_*.mp4
+results/media/surprise.mp4
+webots/worlds/.*
+~$*

@@ -1,0 +1,1369 @@
+{
+  "format": "mitcad",
+  "version": 2,
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": [
+    {
+      "name": "body_d",
+      "expression": "160 mm",
+      "unit": "mm",
+      "value": 160.0,
+      "comment": ""
+    },
+    {
+      "name": "wheel_d",
+      "expression": "65 mm",
+      "unit": "mm",
+      "value": 65.0,
+      "comment": ""
+    },
+    {
+      "name": "wheel_w",
+      "expression": "14 mm",
+      "unit": "mm",
+      "value": 14.0,
+      "comment": ""
+    },
+    {
+      "name": "track",
+      "expression": "124 mm",
+      "unit": "mm",
+      "value": 124.0,
+      "comment": ""
+    },
+    {
+      "name": "plate_z",
+      "expression": "-12.5 mm",
+      "unit": "mm",
+      "value": -12.5,
+      "comment": ""
+    },
+    {
+      "name": "plate_t",
+      "expression": "4 mm",
+      "unit": "mm",
+      "value": 4.0,
+      "comment": ""
+    },
+    {
+      "name": "bay_d",
+      "expression": "100 mm",
+      "unit": "mm",
+      "value": 100.0,
+      "comment": ""
+    },
+    {
+      "name": "bay_h",
+      "expression": "44 mm",
+      "unit": "mm",
+      "value": 44.0,
+      "comment": ""
+    },
+    {
+      "name": "wall",
+      "expression": "3 mm",
+      "unit": "mm",
+      "value": 3.0,
+      "comment": ""
+    },
+    {
+      "name": "caster_x",
+      "expression": "62 mm",
+      "unit": "mm",
+      "value": 62.0,
+      "comment": ""
+    },
+    {
+      "name": "caster_d",
+      "expression": "18 mm",
+      "unit": "mm",
+      "value": 18.0,
+      "comment": ""
+    },
+    {
+      "name": "motor_d",
+      "expression": "16 mm",
+      "unit": "mm",
+      "value": 16.0,
+      "comment": ""
+    },
+    {
+      "name": "motor_l",
+      "expression": "42 mm",
+      "unit": "mm",
+      "value": 42.0,
+      "comment": ""
+    },
+    {
+      "name": "shaft_d",
+      "expression": "4 mm",
+      "unit": "mm",
+      "value": 4.0,
+      "comment": ""
+    },
+    {
+      "name": "lidar_d",
+      "expression": "70 mm",
+      "unit": "mm",
+      "value": 70.0,
+      "comment": ""
+    },
+    {
+      "name": "lidar_h",
+      "expression": "34 mm",
+      "unit": "mm",
+      "value": 34.0,
+      "comment": ""
+    },
+    {
+      "name": "mount_h",
+      "expression": "6 mm",
+      "unit": "mm",
+      "value": 6.0,
+      "comment": ""
+    },
+    {
+      "name": "d1",
+      "expression": "0 mm",
+      "unit": "mm",
+      "value": 0.0,
+      "comment": "Cylinder1 offset1",
+      "owner": "F1"
+    },
+    {
+      "name": "d2",
+      "expression": "0 mm",
+      "unit": "mm",
+      "value": 0.0,
+      "comment": "Cylinder1 offset2",
+      "owner": "F1"
+    },
+    {
+      "name": "d3",
+      "expression": "wheel_d+8",
+      "unit": "mm",
+      "value": 73.0,
+      "comment": "Box1 length",
+      "owner": "F2"
+    },
+    {
+      "name": "d4",
+      "expression": "body_d/2+1-(track/2-wheel_w/2-3)",
+      "unit": "mm",
+      "value": 29.0,
+      "comment": "Box1 width",
+      "owner": "F2"
+    },
+    {
+      "name": "d5",
+      "expression": "plate_t+2",
+      "unit": "mm",
+      "value": 6.0,
+      "comment": "Box1 height",
+      "owner": "F2"
+    },
+    {
+      "name": "d6",
+      "expression": "-(wheel_d+8)/2",
+      "unit": "mm",
+      "value": -36.5,
+      "comment": "Box1 offset1",
+      "owner": "F2"
+    },
+    {
+      "name": "d7",
+      "expression": "track/2-wheel_w/2-3",
+      "unit": "mm",
+      "value": 52.0,
+      "comment": "Box1 offset2",
+      "owner": "F2"
+    },
+    {
+      "name": "d8",
+      "expression": "plate_z-1",
+      "unit": "mm",
+      "value": -13.5,
+      "comment": "Box1 offset",
+      "owner": "F2"
+    },
+    {
+      "name": "d9",
+      "expression": "wheel_d+8",
+      "unit": "mm",
+      "value": 73.0,
+      "comment": "Box2 length",
+      "owner": "F3"
+    },
+    {
+      "name": "d10",
+      "expression": "body_d/2+1-(track/2-wheel_w/2-3)",
+      "unit": "mm",
+      "value": 29.0,
+      "comment": "Box2 width",
+      "owner": "F3"
+    },
+    {
+      "name": "d11",
+      "expression": "plate_t+2",
+      "unit": "mm",
+      "value": 6.0,
+      "comment": "Box2 height",
+      "owner": "F3"
+    },
+    {
+      "name": "d12",
+      "expression": "-(wheel_d+8)/2",
+      "unit": "mm",
+      "value": -36.5,
+      "comment": "Box2 offset1",
+      "owner": "F3"
+    },
+    {
+      "name": "d13",
+      "expression": "-body_d/2-1",
+      "unit": "mm",
+      "value": -81.0,
+      "comment": "Box2 offset2",
+      "owner": "F3"
+    },
+    {
+      "name": "d14",
+      "expression": "plate_z-1",
+      "unit": "mm",
+      "value": -13.5,
+      "comment": "Box2 offset",
+      "owner": "F3"
+    },
+    {
+      "name": "d15",
+      "expression": "caster_d+6",
+      "unit": "mm",
+      "value": 24.0,
+      "comment": "Cylinder2 diameter",
+      "owner": "F4"
+    },
+    {
+      "name": "d16",
+      "expression": "-wheel_d/2+caster_d/2-2-plate_z",
+      "unit": "mm",
+      "value": -13.0,
+      "comment": "Cylinder2 height",
+      "owner": "F4"
+    },
+    {
+      "name": "d17",
+      "expression": "0 mm",
+      "unit": "mm",
+      "value": 0.0,
+      "comment": "Cylinder2 offset2",
+      "owner": "F4"
+    },
+    {
+      "name": "d18",
+      "expression": "caster_d+0.6",
+      "unit": "mm",
+      "value": 18.6,
+      "comment": "Sphere1 diameter",
+      "owner": "F5"
+    },
+    {
+      "name": "d19",
+      "expression": "0 mm",
+      "unit": "mm",
+      "value": 0.0,
+      "comment": "Sphere1 offset2",
+      "owner": "F5"
+    },
+    {
+      "name": "d20",
+      "expression": "-wheel_d/2+caster_d/2",
+      "unit": "mm",
+      "value": -23.5,
+      "comment": "Sphere1 offset",
+      "owner": "F5"
+    },
+    {
+      "name": "d21",
+      "expression": "caster_d+6",
+      "unit": "mm",
+      "value": 24.0,
+      "comment": "Cylinder3 diameter",
+      "owner": "F6"
+    },
+    {
+      "name": "d22",
+      "expression": "-wheel_d/2+caster_d/2-2-plate_z",
+      "unit": "mm",
+      "value": -13.0,
+      "comment": "Cylinder3 height",
+      "owner": "F6"
+    },
+    {
+      "name": "d23",
+      "expression": "-caster_x",
+      "unit": "mm",
+      "value": -62.0,
+      "comment": "Cylinder3 offset1",
+      "owner": "F6"
+    },
+    {
+      "name": "d24",
+      "expression": "0 mm",
+      "unit": "mm",
+      "value": 0.0,
+      "comment": "Cylinder3 offset2",
+      "owner": "F6"
+    },
+    {
+      "name": "d25",
+      "expression": "caster_d+0.6",
+      "unit": "mm",
+      "value": 18.6,
+      "comment": "Sphere2 diameter",
+      "owner": "F7"
+    },
+    {
+      "name": "d26",
+      "expression": "-caster_x",
+      "unit": "mm",
+      "value": -62.0,
+      "comment": "Sphere2 offset1",
+      "owner": "F7"
+    },
+    {
+      "name": "d27",
+      "expression": "0 mm",
+      "unit": "mm",
+      "value": 0.0,
+      "comment": "Sphere2 offset2",
+      "owner": "F7"
+    },
+    {
+      "name": "d28",
+      "expression": "-wheel_d/2+caster_d/2",
+      "unit": "mm",
+      "value": -23.5,
+      "comment": "Sphere2 offset",
+      "owner": "F7"
+    },
+    {
+      "name": "d29",
+      "expression": "0 mm",
+      "unit": "mm",
+      "value": 0.0,
+      "comment": "Cylinder4 offset1",
+      "owner": "F8"
+    },
+    {
+      "name": "d30",
+      "expression": "0 mm",
+      "unit": "mm",
+      "value": 0.0,
+      "comment": "Cylinder4 offset2",
+      "owner": "F8"
+    },
+    {
+      "name": "d31",
+      "expression": "plate_z+plate_t",
+      "unit": "mm",
+      "value": -8.5,
+      "comment": "Cylinder4 offset",
+      "owner": "F8"
+    },
+    {
+      "name": "d32",
+      "expression": "bay_d-2*wall",
+      "unit": "mm",
+      "value": 94.0,
+      "comment": "Cylinder5 diameter",
+      "owner": "F9"
+    },
+    {
+      "name": "d33",
+      "expression": "bay_h+2",
+      "unit": "mm",
+      "value": 46.0,
+      "comment": "Cylinder5 height",
+      "owner": "F9"
+    },
+    {
+      "name": "d34",
+      "expression": "0 mm",
+      "unit": "mm",
+      "value": 0.0,
+      "comment": "Cylinder5 offset1",
+      "owner": "F9"
+    },
+    {
+      "name": "d35",
+      "expression": "0 mm",
+      "unit": "mm",
+      "value": 0.0,
+      "comment": "Cylinder5 offset2",
+      "owner": "F9"
+    },
+    {
+      "name": "d36",
+      "expression": "plate_z+plate_t-1",
+      "unit": "mm",
+      "value": -9.5,
+      "comment": "Cylinder5 offset",
+      "owner": "F9"
+    },
+    {
+      "name": "d37",
+      "expression": "shaft_d+4",
+      "unit": "mm",
+      "value": 8.0,
+      "comment": "Cylinder6 diameter",
+      "owner": "F10"
+    },
+    {
+      "name": "d38",
+      "expression": "-body_d/2",
+      "unit": "mm",
+      "value": -80.0,
+      "comment": "Cylinder6 offset",
+      "owner": "F10"
+    },
+    {
+      "name": "d39",
+      "expression": "0 mm",
+      "unit": "mm",
+      "value": 0.0,
+      "comment": "Cylinder7 offset1",
+      "owner": "F11"
+    },
+    {
+      "name": "d40",
+      "expression": "0 mm",
+      "unit": "mm",
+      "value": 0.0,
+      "comment": "Cylinder7 offset2",
+      "owner": "F11"
+    },
+    {
+      "name": "d41",
+      "expression": "plate_z+plate_t+bay_h",
+      "unit": "mm",
+      "value": 35.5,
+      "comment": "Cylinder7 offset",
+      "owner": "F11"
+    },
+    {
+      "name": "d42",
+      "expression": "lidar_d*0.8",
+      "unit": "mm",
+      "value": 56.0,
+      "comment": "Cylinder8 diameter",
+      "owner": "F12"
+    },
+    {
+      "name": "d43",
+      "expression": "0 mm",
+      "unit": "mm",
+      "value": 0.0,
+      "comment": "Cylinder8 offset1",
+      "owner": "F12"
+    },
+    {
+      "name": "d44",
+      "expression": "0 mm",
+      "unit": "mm",
+      "value": 0.0,
+      "comment": "Cylinder8 offset2",
+      "owner": "F12"
+    },
+    {
+      "name": "d45",
+      "expression": "plate_z+plate_t+bay_h+plate_t",
+      "unit": "mm",
+      "value": 39.5,
+      "comment": "Cylinder8 offset",
+      "owner": "F12"
+    },
+    {
+      "name": "d46",
+      "expression": "14 mm",
+      "unit": "mm",
+      "value": 14.0,
+      "comment": "Cylinder9 diameter",
+      "owner": "F13"
+    },
+    {
+      "name": "d47",
+      "expression": "mount_h+plate_t+2",
+      "unit": "mm",
+      "value": 12.0,
+      "comment": "Cylinder9 height",
+      "owner": "F13"
+    },
+    {
+      "name": "d48",
+      "expression": "0 mm",
+      "unit": "mm",
+      "value": 0.0,
+      "comment": "Cylinder9 offset1",
+      "owner": "F13"
+    },
+    {
+      "name": "d49",
+      "expression": "0 mm",
+      "unit": "mm",
+      "value": 0.0,
+      "comment": "Cylinder9 offset2",
+      "owner": "F13"
+    },
+    {
+      "name": "d50",
+      "expression": "plate_z+plate_t+bay_h-1",
+      "unit": "mm",
+      "value": 34.5,
+      "comment": "Cylinder9 offset",
+      "owner": "F13"
+    },
+    {
+      "name": "d51",
+      "expression": "0 mm",
+      "unit": "mm",
+      "value": 0.0,
+      "comment": "Cylinder10 offset1",
+      "owner": "F14"
+    },
+    {
+      "name": "d52",
+      "expression": "0 mm",
+      "unit": "mm",
+      "value": 0.0,
+      "comment": "Cylinder10 offset2",
+      "owner": "F14"
+    },
+    {
+      "name": "d53",
+      "expression": "plate_z+plate_t+bay_h+plate_t+mount_h",
+      "unit": "mm",
+      "value": 45.5,
+      "comment": "Cylinder10 offset",
+      "owner": "F14"
+    },
+    {
+      "name": "d54",
+      "expression": "track/2-wheel_w/2",
+      "unit": "mm",
+      "value": 55.0,
+      "comment": "Cylinder11 offset",
+      "owner": "F15"
+    },
+    {
+      "name": "d55",
+      "expression": "wheel_w+2",
+      "unit": "mm",
+      "value": 16.0,
+      "comment": "Cylinder12 height",
+      "owner": "F16"
+    },
+    {
+      "name": "d56",
+      "expression": "track/2-wheel_w/2-1",
+      "unit": "mm",
+      "value": 54.0,
+      "comment": "Cylinder12 offset",
+      "owner": "F16"
+    },
+    {
+      "name": "d57",
+      "expression": "-track/2-wheel_w/2",
+      "unit": "mm",
+      "value": -69.0,
+      "comment": "Cylinder13 offset",
+      "owner": "F17"
+    },
+    {
+      "name": "d58",
+      "expression": "wheel_w+2",
+      "unit": "mm",
+      "value": 16.0,
+      "comment": "Cylinder14 height",
+      "owner": "F18"
+    },
+    {
+      "name": "d59",
+      "expression": "-track/2-wheel_w/2-1",
+      "unit": "mm",
+      "value": -70.0,
+      "comment": "Cylinder14 offset",
+      "owner": "F18"
+    },
+    {
+      "name": "d60",
+      "expression": "4 mm",
+      "unit": "mm",
+      "value": 4.0,
+      "comment": "Cylinder15 offset",
+      "owner": "F19"
+    },
+    {
+      "name": "d61",
+      "expression": "track/2+wheel_w/2-motor_l-4",
+      "unit": "mm",
+      "value": 23.0,
+      "comment": "Cylinder16 height",
+      "owner": "F20"
+    },
+    {
+      "name": "d62",
+      "expression": "motor_l+4",
+      "unit": "mm",
+      "value": 46.0,
+      "comment": "Cylinder16 offset",
+      "owner": "F20"
+    },
+    {
+      "name": "d63",
+      "expression": "-motor_l-4",
+      "unit": "mm",
+      "value": -46.0,
+      "comment": "Cylinder17 offset",
+      "owner": "F21"
+    },
+    {
+      "name": "d64",
+      "expression": "track/2+wheel_w/2-motor_l-4",
+      "unit": "mm",
+      "value": 23.0,
+      "comment": "Cylinder18 height",
+      "owner": "F22"
+    },
+    {
+      "name": "d65",
+      "expression": "-track/2-wheel_w/2",
+      "unit": "mm",
+      "value": -69.0,
+      "comment": "Cylinder18 offset",
+      "owner": "F22"
+    },
+    {
+      "name": "d66",
+      "expression": "0 mm",
+      "unit": "mm",
+      "value": 0.0,
+      "comment": "Sphere3 offset2",
+      "owner": "F23"
+    },
+    {
+      "name": "d67",
+      "expression": "-wheel_d/2+caster_d/2",
+      "unit": "mm",
+      "value": -23.5,
+      "comment": "Sphere3 offset",
+      "owner": "F23"
+    },
+    {
+      "name": "d68",
+      "expression": "-caster_x",
+      "unit": "mm",
+      "value": -62.0,
+      "comment": "Sphere4 offset1",
+      "owner": "F24"
+    },
+    {
+      "name": "d69",
+      "expression": "0 mm",
+      "unit": "mm",
+      "value": 0.0,
+      "comment": "Sphere4 offset2",
+      "owner": "F24"
+    },
+    {
+      "name": "d70",
+      "expression": "-wheel_d/2+caster_d/2",
+      "unit": "mm",
+      "value": -23.5,
+      "comment": "Sphere4 offset",
+      "owner": "F24"
+    },
+    {
+      "name": "d71",
+      "expression": "70 mm",
+      "unit": "mm",
+      "value": 70.0,
+      "comment": "Box3 length",
+      "owner": "F25"
+    },
+    {
+      "name": "d72",
+      "expression": "36 mm",
+      "unit": "mm",
+      "value": 36.0,
+      "comment": "Box3 width",
+      "owner": "F25"
+    },
+    {
+      "name": "d73",
+      "expression": "18 mm",
+      "unit": "mm",
+      "value": 18.0,
+      "comment": "Box3 height",
+      "owner": "F25"
+    },
+    {
+      "name": "d74",
+      "expression": "-35 mm",
+      "unit": "mm",
+      "value": -35.0,
+      "comment": "Box3 offset1",
+      "owner": "F25"
+    },
+    {
+      "name": "d75",
+      "expression": "-18 mm",
+      "unit": "mm",
+      "value": -18.0,
+      "comment": "Box3 offset2",
+      "owner": "F25"
+    },
+    {
+      "name": "d76",
+      "expression": "11.5 mm",
+      "unit": "mm",
+      "value": 11.5,
+      "comment": "Box3 offset",
+      "owner": "F25"
+    }
+  ],
+  "features": [
+    {
+      "uid": "F1",
+      "name": "Cylinder1",
+      "type": "cylinder",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "body_d",
+      "height": "plate_t",
+      "operation": "new_body",
+      "at": {
+        "face": "xy",
+        "offset1": "d1",
+        "offset2": "d2",
+        "offset": "plate_z"
+      }
+    },
+    {
+      "uid": "F2",
+      "name": "Box1",
+      "type": "box",
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d3",
+      "width": "d4",
+      "height": "d5",
+      "operation": "cut",
+      "participants": [
+        "F1.b0"
+      ],
+      "at": {
+        "face": "xy",
+        "offset1": "d6",
+        "offset2": "d7",
+        "offset": "d8"
+      }
+    },
+    {
+      "uid": "F3",
+      "name": "Box2",
+      "type": "box",
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d9",
+      "width": "d10",
+      "height": "d11",
+      "operation": "cut",
+      "participants": [
+        "F1.b0"
+      ],
+      "at": {
+        "face": "xy",
+        "offset1": "d12",
+        "offset2": "d13",
+        "offset": "d14"
+      }
+    },
+    {
+      "uid": "F4",
+      "name": "Cylinder2",
+      "type": "cylinder",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d15",
+      "height": "d16",
+      "operation": "join",
+      "participants": [
+        "F1.b0"
+      ],
+      "at": {
+        "face": "xy",
+        "offset1": "caster_x",
+        "offset2": "d17",
+        "offset": "plate_z"
+      }
+    },
+    {
+      "uid": "F5",
+      "name": "Sphere1",
+      "type": "sphere",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d18",
+      "operation": "cut",
+      "participants": [
+        "F1.b0"
+      ],
+      "at": {
+        "face": "xy",
+        "offset1": "caster_x",
+        "offset2": "d19",
+        "offset": "d20"
+      }
+    },
+    {
+      "uid": "F6",
+      "name": "Cylinder3",
+      "type": "cylinder",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d21",
+      "height": "d22",
+      "operation": "join",
+      "participants": [
+        "F1.b0"
+      ],
+      "at": {
+        "face": "xy",
+        "offset1": "d23",
+        "offset2": "d24",
+        "offset": "plate_z"
+      }
+    },
+    {
+      "uid": "F7",
+      "name": "Sphere2",
+      "type": "sphere",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d25",
+      "operation": "cut",
+      "participants": [
+        "F1.b0"
+      ],
+      "at": {
+        "face": "xy",
+        "offset1": "d26",
+        "offset2": "d27",
+        "offset": "d28"
+      }
+    },
+    {
+      "uid": "F8",
+      "name": "Cylinder4",
+      "type": "cylinder",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "bay_d",
+      "height": "bay_h",
+      "operation": "new_body",
+      "at": {
+        "face": "xy",
+        "offset1": "d29",
+        "offset2": "d30",
+        "offset": "d31"
+      }
+    },
+    {
+      "uid": "F9",
+      "name": "Cylinder5",
+      "type": "cylinder",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d32",
+      "height": "d33",
+      "operation": "cut",
+      "participants": [
+        "F8.b0"
+      ],
+      "at": {
+        "face": "xy",
+        "offset1": "d34",
+        "offset2": "d35",
+        "offset": "d36"
+      }
+    },
+    {
+      "uid": "F10",
+      "name": "Cylinder6",
+      "type": "cylinder",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d37",
+      "height": "body_d",
+      "operation": "cut",
+      "participants": [
+        "F8.b0"
+      ],
+      "at": {
+        "axis": "y",
+        "offset": "d38"
+      }
+    },
+    {
+      "uid": "F11",
+      "name": "Cylinder7",
+      "type": "cylinder",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "body_d",
+      "height": "plate_t",
+      "operation": "new_body",
+      "at": {
+        "face": "xy",
+        "offset1": "d39",
+        "offset2": "d40",
+        "offset": "d41"
+      }
+    },
+    {
+      "uid": "F12",
+      "name": "Cylinder8",
+      "type": "cylinder",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d42",
+      "height": "mount_h",
+      "operation": "join",
+      "participants": [
+        "F11.b0"
+      ],
+      "at": {
+        "face": "xy",
+        "offset1": "d43",
+        "offset2": "d44",
+        "offset": "d45"
+      }
+    },
+    {
+      "uid": "F13",
+      "name": "Cylinder9",
+      "type": "cylinder",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d46",
+      "height": "d47",
+      "operation": "cut",
+      "participants": [
+        "F11.b0"
+      ],
+      "at": {
+        "face": "xy",
+        "offset1": "d48",
+        "offset2": "d49",
+        "offset": "d50"
+      }
+    },
+    {
+      "uid": "F14",
+      "name": "Cylinder10",
+      "type": "cylinder",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "lidar_d",
+      "height": "lidar_h",
+      "operation": "new_body",
+      "at": {
+        "face": "xy",
+        "offset1": "d51",
+        "offset2": "d52",
+        "offset": "d53"
+      }
+    },
+    {
+      "uid": "F15",
+      "name": "Cylinder11",
+      "type": "cylinder",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "wheel_d",
+      "height": "wheel_w",
+      "operation": "new_body",
+      "at": {
+        "axis": "y",
+        "offset": "d54"
+      }
+    },
+    {
+      "uid": "F16",
+      "name": "Cylinder12",
+      "type": "cylinder",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "shaft_d",
+      "height": "d55",
+      "operation": "cut",
+      "participants": [
+        "F15.b0"
+      ],
+      "at": {
+        "axis": "y",
+        "offset": "d56"
+      }
+    },
+    {
+      "uid": "F17",
+      "name": "Cylinder13",
+      "type": "cylinder",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "wheel_d",
+      "height": "wheel_w",
+      "operation": "new_body",
+      "at": {
+        "axis": "y",
+        "offset": "d57"
+      }
+    },
+    {
+      "uid": "F18",
+      "name": "Cylinder14",
+      "type": "cylinder",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "shaft_d",
+      "height": "d58",
+      "operation": "cut",
+      "participants": [
+        "F17.b0"
+      ],
+      "at": {
+        "axis": "y",
+        "offset": "d59"
+      }
+    },
+    {
+      "uid": "F19",
+      "name": "Cylinder15",
+      "type": "cylinder",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "motor_d",
+      "height": "motor_l",
+      "operation": "new_body",
+      "at": {
+        "axis": "y",
+        "offset": "d60"
+      }
+    },
+    {
+      "uid": "F20",
+      "name": "Cylinder16",
+      "type": "cylinder",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "shaft_d",
+      "height": "d61",
+      "operation": "join",
+      "participants": [
+        "F19.b0"
+      ],
+      "at": {
+        "axis": "y",
+        "offset": "d62"
+      }
+    },
+    {
+      "uid": "F21",
+      "name": "Cylinder17",
+      "type": "cylinder",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "motor_d",
+      "height": "motor_l",
+      "operation": "new_body",
+      "at": {
+        "axis": "y",
+        "offset": "d63"
+      }
+    },
+    {
+      "uid": "F22",
+      "name": "Cylinder18",
+      "type": "cylinder",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "shaft_d",
+      "height": "d64",
+      "operation": "join",
+      "participants": [
+        "F21.b0"
+      ],
+      "at": {
+        "axis": "y",
+        "offset": "d65"
+      }
+    },
+    {
+      "uid": "F23",
+      "name": "Sphere3",
+      "type": "sphere",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "caster_d",
+      "operation": "new_body",
+      "at": {
+        "face": "xy",
+        "offset1": "caster_x",
+        "offset2": "d66",
+        "offset": "d67"
+      }
+    },
+    {
+      "uid": "F24",
+      "name": "Sphere4",
+      "type": "sphere",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "caster_d",
+      "operation": "new_body",
+      "at": {
+        "face": "xy",
+        "offset1": "d68",
+        "offset2": "d69",
+        "offset": "d70"
+      }
+    },
+    {
+      "uid": "F25",
+      "name": "Box3",
+      "type": "box",
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d71",
+      "width": "d72",
+      "height": "d73",
+      "operation": "new_body",
+      "at": {
+        "face": "xy",
+        "offset1": "d74",
+        "offset2": "d75",
+        "offset": "d76"
+      }
+    }
+  ],
+  "bodies": [
+    {
+      "uid": "F1.b0",
+      "name": "Base plate",
+      "appearance": "gp_blue"
+    },
+    {
+      "uid": "F8.b0",
+      "name": "Electronics bay",
+      "appearance": "gp_light"
+    },
+    {
+      "uid": "F11.b0",
+      "name": "Top deck and lidar mount",
+      "appearance": "gp_blue"
+    },
+    {
+      "uid": "F14.b0",
+      "name": "Lidar (bought)",
+      "appearance": "gp_graphite"
+    },
+    {
+      "uid": "F15.b0",
+      "name": "Wheel left",
+      "appearance": "gp_graphite"
+    },
+    {
+      "uid": "F17.b0",
+      "name": "Wheel right",
+      "appearance": "gp_graphite"
+    },
+    {
+      "uid": "F19.b0",
+      "name": "Motor left (bought)",
+      "appearance": "gp_light"
+    },
+    {
+      "uid": "F21.b0",
+      "name": "Motor right (bought)",
+      "appearance": "gp_light"
+    },
+    {
+      "uid": "F23.b0",
+      "name": "Caster ball front (bought)",
+      "appearance": "gp_light"
+    },
+    {
+      "uid": "F24.b0",
+      "name": "Caster ball rear (bought)",
+      "appearance": "gp_light"
+    },
+    {
+      "uid": "F25.b0",
+      "name": "Battery (bought)",
+      "appearance": "gp_orange"
+    }
+  ],
+  "appearances": [
+    {
+      "id": "gp_blue",
+      "name": "Robot blue",
+      "base_color": [
+        0.1,
+        0.32,
+        0.7
+      ],
+      "metalness": 0.0,
+      "roughness": 0.5,
+      "specular": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "coat": 0.0,
+      "coat_roughness": 0.03,
+      "emission": 0.0,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "opacity": 1.0
+    },
+    {
+      "id": "gp_graphite",
+      "name": "Robot graphite",
+      "base_color": [
+        0.1,
+        0.11,
+        0.13
+      ],
+      "metalness": 0.0,
+      "roughness": 0.5,
+      "specular": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "coat": 0.0,
+      "coat_roughness": 0.03,
+      "emission": 0.0,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "opacity": 1.0
+    },
+    {
+      "id": "gp_light",
+      "name": "Robot light",
+      "base_color": [
+        0.8,
+        0.82,
+        0.85
+      ],
+      "metalness": 0.0,
+      "roughness": 0.5,
+      "specular": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "coat": 0.0,
+      "coat_roughness": 0.03,
+      "emission": 0.0,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "opacity": 1.0
+    },
+    {
+      "id": "gp_orange",
+      "name": "Robot orange",
+      "base_color": [
+        0.9,
+        0.42,
+        0.08
+      ],
+      "metalness": 0.0,
+      "roughness": 0.5,
+      "specular": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "coat": 0.0,
+      "coat_roughness": 0.03,
+      "emission": 0.0,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "opacity": 1.0
+    }
+  ],
+  "preview": {
+    "format": "png",
+    "width": 256,
+    "height": 192,
+    "data": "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"
+  }
+}
