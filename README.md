@@ -32,6 +32,7 @@ The idea comes from J. Kołota, *Enhancing classical pathfinding via probabilist
 
 - **40% fewer nodes than A* on 30 × 30 maps, at equal cost: not supported.** The raw formula expands more nodes than A* at every density.
 - **Faster than Dijkstra over 50 queries: supported by the medians** in all nine conditions (1.2 to 4.7 times). A* beats the raw formula in all nine.
+- **Statistics are more cautious.** With eight planners compared together, the Nemenyi test confirms the gain over Dijkstra in only one condition of nine, and the loss to A* in seven of nine.
 - **The raw formula can miss the shortest path.** Octile distance is already exact on open ground, so adding `-log p` overestimates. A test contains a counterexample.
 - **For many queries to one goal, compute the exact distances once.** That makes the guidance map unnecessary.
 - **The score definition does not rescue it.** With four definitions and k = 0, 1, 2, the best median saving was 17%, using a score that already knows the exact distances and k = 0, which means no Grover iteration.
