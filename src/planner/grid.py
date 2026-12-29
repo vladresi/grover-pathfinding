@@ -1,4 +1,4 @@
-"""Random occupancy grids, 8-connected, without cutting corners."""
+"""Random occupancy grids, 8-connected, by default without cutting corners."""
 import math
 import numpy as np
 from scipy.ndimage import label
@@ -10,10 +10,11 @@ STEPS = [(-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (-1, 1), (1, -1), (1, 1)]
 class Grid:
     """Cells are numbered row * width + column. `free` is a boolean array."""
 
-    def __init__(self, free):
+    def __init__(self, free, cut_corners=False):
         self.free = np.asarray(free, dtype=bool)
         self.height, self.width = self.free.shape
         self.size = self.free.size
+        self.cut_corners = cut_corners
         self.neighbours = self._build_neighbours()
 
     def _build_neighbours(self):
@@ -30,7 +31,7 @@ class Grid:
                         continue
                     if dr and dc:
                         # a diagonal needs both side cells free
-                        if not (free[r][nc] and free[nr][c]):
+                        if not self.cut_corners and not (free[r][nc] and free[nr][c]):
                             continue
                         cell.append((nr * w + nc, SQRT2))
                     else:

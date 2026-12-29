@@ -1,50 +1,65 @@
 # Does Grover-style guidance beat A* on grid maps?
 
-**In these experiments, no.** The guidance is faster than Dijkstra, but plain A* is faster still, and it always finds the shortest path.
+**I could not reproduce the advantage.** Implemented from the published equations, the Grover-guided search visits almost as many cells as Dijkstra, and about three times as many as A*.
 
-![Path cost against nodes, and total time](results/main.png)
+![Nodes expanded, reported and reimplemented](results/article_replication.png)
 
-## What was tested
+The method comes from J. Kołota, *Enhancing classical pathfinding via probabilistically guided search governed by Grover probability distributions*, Mechatronics 121, 103604, [doi:10.1016/j.mechatronics.2026.103604](https://doi.org/10.1016/j.mechatronics.2026.103604) (CC BY 4.0). It simulates Grover's algorithm on an ordinary CPU and uses the resulting probabilities to steer a path search.
 
-A probability map inspired by Grover's quantum search steers a classical path search. Everything runs on an ordinary CPU, so there is no quantum speed-up here.
+## Why the guidance has little effect
+
+The article adds a penalty to every step (Eq. 10, with γ = 1):
 
 ```
-p(v) ~ sin^2((2k + 1) theta_v),   sin(theta_v) = sqrt(c_v / Cmax)
-h(v) = octile distance - log p(v)
+Cost(n) = cost(current) + w(current, n) + γ · (1 − P(n))
 ```
 
-The idea comes from J. Kołota, *Enhancing classical pathfinding via probabilistically guided search governed by Grover probability distributions*, Mechatronics 121, 103604, [doi:10.1016/j.mechatronics.2026.103604](https://doi.org/10.1016/j.mechatronics.2026.103604).
-
-> **This is a reconstruction, not a replication.** I could read only the abstract of the article. The formula comes from a secondary description, and the definition of the score `c_v` is my own (closeness to the goal × local free space). These results do not show that the article is wrong.
+A simulated Grover search gives only **two** probabilities: one shared by all marked cells and one shared by all other cells. With one marker, almost every step gets the same penalty, so there is no corridor to follow. The search stays close to Dijkstra.
 
 ## Results
 
-270 random maps (30, 64 and 128 cells wide; 10, 25 and 40% obstacles), 100 queries each. For 128 × 128 maps with 25% obstacles:
+300 random 30 × 30 maps, 15% rectangular obstacles, from corner to corner as in the article's Fig. 2.
+
+| Planner | Nodes, here | Nodes, article | Relative to A* (Euclidean), here | Relative, article |
+|---|---|---|---|---|
+| Dijkstra | 756 | 585 | 2.91 | 1.98 |
+| A* (Euclidean) | 260 | 296 | 1.00 | 1.00 |
+| A* (octile) | 145 | not tested | 0.56 | not tested |
+| Grover, one marker per 10 × 10 block | 753 | 214 | 2.90 | 0.72 |
+| Grover, shortest path known in advance | 575 | not tested | 2.21 | not tested |
+
+- The result holds for scattered or rectangular obstacles, with or without cutting corners.
+- Changing the number of Grover iterations from 1 to 14 moves the count only between 752 and 755. The article reports a clear minimum at 7.
+- Even marking the whole shortest path in advance does not reach A*.
+
+Full tables: [results/article_replication.md](results/article_replication.md).
+
+## Open questions about the article
+
+- **How the markers are chosen.** The article leaves this to an unspecified "macro planner". I tried the goal alone, one marker per block, and the full shortest path. The author's code may do something the text does not describe.
+- **Path lengths.** Fig. 2 goes from (0, 0) to (29, 29), where no path can be shorter than 29√2 ≈ 41.01. Table 1 gives a mean of 40.82 for Dijkstra. Other start and goal cells may have been used for the table.
+- **Fig. 3** shows roughly 950 visited nodes for 14 iterations, on a map with 900 cells.
+
+The article offers its data on request, and I have not contacted the author. This is a failed reproduction from the text, not proof that the reported numbers are wrong.
+
+## Second experiment: guidance inside the A* heuristic
+
+I also tested a different formula, taken from a secondary description of the article: `h = octile distance − log p`. The article does not contain it. 270 maps up to 128 × 128, 100 queries each. On 128 × 128 maps with 25% obstacles:
 
 | Planner | Nodes vs A* | Mean extra path cost | Total time, 50 queries |
 |---|---|---|---|
 | Dijkstra | 6.62 | 0% | 502 ms |
-| A* | 1.00 | 0% | 95 ms |
+| A* (octile) | 1.00 | 0% | 95 ms |
 | Weighted A* (1.2) | 0.29 | 1.50% | 32 ms |
-| Grover, raw formula | 1.76 | 1.45% | 160 ms |
-| Grover, tie-break only | 1.03 | 0% | 98 ms |
-| Exact distance map | 0.08 | 0% | 10 ms |
+| `−log p` added to the heuristic | 1.76 | 1.45% | 160 ms |
+| Exact distance map, reused | 0.08 | 0% | 10 ms |
 
-- **40% fewer nodes than A* on 30 × 30 maps, at equal cost: not supported.** The raw formula expands more nodes than A* at every density.
-- **Faster than Dijkstra over 50 queries: supported by the medians** in all nine conditions (1.2 to 4.7 times). A* beats the raw formula in all nine.
-- **Statistics are more cautious.** With eight planners compared together, the Nemenyi test confirms the gain over Dijkstra in only one condition of nine, and the loss to A* in seven of nine.
-- **The raw formula can miss the shortest path.** Octile distance is already exact on open ground, so adding `-log p` overestimates. A test contains a counterexample.
-- **For many queries to one goal, compute the exact distances once.** That makes the guidance map unnecessary.
-- **The score definition does not rescue it.** With four definitions and k = 0, 1, 2, the best median saving was 17%, using a score that already knows the exact distances and k = 0, which means no Grover iteration.
-
-All tables: [results/summary.md](results/summary.md), [results/score_sensitivity.md](results/score_sensitivity.md).
+It has a lower median time than Dijkstra but a higher one than A* in all nine conditions, and it can miss the shortest path. The Nemenyi test confirms the gain over Dijkstra in one condition of nine and the loss to A* in seven. The score inside `p` is my own choice; [other choices](results/score_sensitivity.md) did not change the conclusion. Details: [results/summary.md](results/summary.md).
 
 ## Limitations
 
-- Pure Python searches. Node counts carry over to other languages, timings do not.
-- Times were measured once per query on one computer.
-- Maps are random obstacles, not real buildings.
-- Start and goal always lie in the largest connected region.
+- Pure Python. Node counts carry over to other languages, timings do not. My Grover times are not comparable with the article's, which used the Cirq simulator.
+- Random maps, not real buildings.
 
 ## Run it
 
@@ -53,15 +68,14 @@ Needs [uv](https://docs.astral.sh/uv/).
 ```
 uv sync
 uv run pytest
-uv run python experiments/benchmark.py --quick
-uv run python experiments/plots.py --quick
+uv run python experiments/article_replication.py
 ```
 
-Without `--quick`, the benchmark takes about 5 minutes. It runs one search at a time so that the timings stay clean.
+That takes well under a minute. The second experiment, `experiments/benchmark.py` followed by `experiments/plots.py`, takes about 5 minutes, or a few seconds with `--quick`.
 
 ## Pe scurt, în română
 
-Am testat dacă o hartă de probabilitate inspirată din algoritmul Grover face planificarea mai rapidă. În experimentele mele e mai rapidă decât Dijkstra, dar mai lentă decât A*, și uneori ratează drumul cel mai scurt. Este o reconstrucție după rezumatul articolului și o descriere secundară, nu o replicare exactă.
+Am reimplementat metoda din articol după ecuațiile publicate și nu am putut reproduce avantajul raportat. Simularea Grover dă doar două valori de probabilitate, deci aproape toți pașii primesc aceeași penalizare și căutarea se comportă aproape ca Dijkstra. Este o reproducere nereușită pornind de la text, nu o dovadă că cifrele autorului sunt greșite.
 
 ## License
 

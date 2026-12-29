@@ -1,9 +1,10 @@
-"""Grover-style guidance map, a reconstruction.
+"""The additive -log p formula from a secondary description of the article.
+
+It is NOT the article's method, which is in article.py.
 
 Known formula:  p(v) ~ sin^2((2k + 1) theta_v),  sin(theta_v) = sqrt(c_v / Cmax)
                 h(v) = h_octile(v) - log p(v)
-Not known to us: how c_v is defined. The full text of the source article was
-not available. OUR choice is c_v = closeness to the goal * local free space,
+The description does not define c_v. OUR choice is c_v = closeness to the goal * local free space,
 which needs only O(N) work and no search.
 """
 import numpy as np
