@@ -54,7 +54,7 @@ Blue cells were searched, orange marks the chosen path. The search animation run
 - Both planners found paths of equal length on these maps. A* searched 271 cells on average, the Grover-guided search 749.
 - Position and heading come from ideal simulated sensors. Masses and friction are estimates.
 
-Results: [results/webots_runs.csv](results/webots_runs.csv). Romanian report: [docs/Documentatie-Grover-robot.docx](docs/Documentatie-Grover-robot.docx).
+Results: [results/webots_runs.csv](results/webots_runs.csv). Full report as a Word file: [English](docs/Grover-robot-report.docx), [Romanian](docs/Documentatie-Grover-robot.docx).
 
 ![The robot, closed and open](cad/export/views.png)
 
